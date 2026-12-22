@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benaias Costa | Design para Eventos</title>
+<meta name="description" content="Benaias Costa cria flyers, estampas e identidade visual para eventos cristãos em todo o Brasil. Atendimento online e orçamento pelo WhatsApp.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d10;--bg2:#15151b;--card:#1b1b23;--txt:#f5f2ec;--mut:#b8b3aa;--org:#ff7a00;--yel:#ffb400;--red:#ff2e4d;--grad:linear-gradient(92deg,#ff2e4d,#ff7a00 55%,#ffb400)}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,13,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid #26262f}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.5px;text-transform:uppercase}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:.62rem;letter-spacing:4px;color:var(--mut);font-weight:600}
+.menu{display:flex;gap:20px;font-weight:600;font-size:.95rem}
+.menu a:hover{color:var(--yel)}
+.btn{display:inline-block;background:var(--grad);color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 10px 28px rgba(255,90,0,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid #3a3a46;box-shadow:none}
+.btn.small{padding:10px 20px;font-size:.9rem}
+.hero{position:relative;padding:74px 0 60px;background:radial-gradient(900px 500px at 85% -10%,rgba(255,46,77,.28),transparent 60%),radial-gradient(800px 500px at 0% 110%,rgba(255,180,0,.18),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.tag{display:inline-block;border:1px solid #3a3a46;border-radius:999px;padding:6px 16px;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--yel)}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem);line-height:1.05;font-weight:900;text-transform:uppercase;margin:20px 0}
+h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:1.12rem;max-width:540px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:38px;margin-top:42px;flex-wrap:wrap}
+.stats b{font-size:1.9rem;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mut);font-size:.88rem}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero-art img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%;border:1px solid #2b2b36}
+.hero-art img:nth-child(2){margin-top:36px}
+.hero-art img:nth-child(3){margin-top:-36px}
+.marquee{background:var(--grad);color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:2px;padding:14px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 26s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:78px 0}
+.sec-tag{color:var(--org);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.82rem}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;text-transform:uppercase;line-height:1.12;margin:10px 0 14px}
+.sub{color:var(--mut);max-width:640px;margin-bottom:40px}
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scard{background:var(--card);border:1px solid #282833;border-radius:20px;padding:30px;transition:transform .2s,border-color .2s}
+.scard:hover{transform:translateY(-5px);border-color:var(--org)}
+.scard .ico{font-size:2rem;margin-bottom:14px}
+.scard h3{font-size:1.25rem;margin-bottom:8px}
+.scard p{color:var(--mut);font-size:.97rem}
+.scard ul{list-style:none;margin-top:14px;color:var(--mut);font-size:.92rem}
+.scard li::before{content:"▸ ";color:var(--yel);font-weight:900}
+.scard a{color:var(--yel);font-weight:800;display:inline-block;margin-top:18px}
+#portfolio{background:var(--bg2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{background:transparent;color:var(--txt);border:1.5px solid #3a3a46;border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer;font-family:inherit}
+.filters button.on{background:var(--grad);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid #282833;background:#000}
+.work img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .35s}
+.work.wide{grid-column:span 3}
+.work.wide img{aspect-ratio:21/9}
+.work:hover img{transform:scale(1.05)}
+.work figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:800}
+.work figcaption span{display:block;font-weight:600;font-size:.82rem;color:var(--yel);text-transform:uppercase;letter-spacing:2px}
+.hide{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:var(--card);border:1px solid #282833;border-radius:20px;padding:28px}
+.step b{font-size:2.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:8px 0 6px}
+.step p{color:var(--mut);font-size:.95rem}
+.insta{background:radial-gradient(700px 380px at 50% 0%,rgba(255,46,77,.22),transparent 65%),var(--bg2);text-align:center}
+.insta .handle{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900}
+.final{text-align:center;padding:90px 0;background:radial-gradient(800px 420px at 50% 120%,rgba(255,122,0,.3),transparent 65%)}
+footer{border-top:1px solid #26262f;padding:34px 0;color:var(--mut);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;font-weight:900;padding:15px 24px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.light{position:fixed;inset:0;background:rgba(5,5,8,.94);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px}
+.light.open{display:flex}
+.light img{max-height:80vh;max-width:min(920px,94vw);border-radius:14px}
+.light .cap{margin-top:16px;font-weight:800;text-align:center}
+.light .cap span{color:var(--yel);display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:2px}
+.lbtn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+#prev{left:16px}#next{right:16px}
+#close{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.profile{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.profile img{width:78px;height:78px;border-radius:50%;object-fit:cover;object-position:center 20%;border:3px solid var(--org);box-shadow:0 10px 28px rgba(255,90,0,.35)}
+.profile b{display:block;font-size:1.08rem;line-height:1.25}
+.profile span{color:var(--mut);font-size:.92rem}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.socials a{border:1.5px solid #3a3a46;border-radius:999px;padding:9px 18px;font-weight:800;font-size:.92rem;transition:border-color .2s,color .2s,transform .2s}
+.socials a:hover{border-color:var(--yel);color:var(--yel);transform:translateY(-2px)}
+.more{background:radial-gradient(700px 380px at 50% 0%,rgba(255,46,77,.18),transparent 65%),var(--bg2)}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.more-card{background:var(--card);border:1px solid #282833;border-radius:20px;padding:30px;transition:transform .2s,border-color .2s}
+.more-card:hover{transform:translateY(-5px);border-color:var(--org)}
+.more-card .ico{font-size:2rem;margin-bottom:14px}
+.more-card h3{font-size:1.25rem;margin-bottom:8px}
+.more-card p{color:var(--mut);font-size:.97rem;margin-bottom:20px}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.about-photo{position:relative}
+.about-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%;border-radius:24px;border:1px solid #2b2b36}
+.about-photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(13,13,16,.86);border:1px solid #3a3a46;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.9rem}
+.about-txt p{color:var(--mut);margin-bottom:16px;max-width:620px}
+.foot a:hover{color:var(--yel)}
+@media(max-width:880px){.menu{display:none}.hero-grid,.serv,.steps,.more-grid,.about-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.work.wide{grid-column:span 2}.hero-art img:nth-child(2),.hero-art img:nth-child(3){margin-top:0}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.work.wide{grid-column:span 1}.work.wide img{aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">Benaias <span>Costa</span><small>Design para eventos</small></a>
+<nav class="menu"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="https://www.instagram.com/benaiascreative" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/benaiascosta" target="_blank" rel="noopener">Behance</a><a href="https://br.pinterest.com/benaiascreative/" target="_blank" rel="noopener">Pinterest</a></nav>
+<a class="btn small" href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20um%20or%C3%A7amento%20de%20arte." target="_blank" rel="noopener">Pedir orçamento</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<div class="profile"><img src="assets/benaias-costa.jpg" alt="Foto de Benaias Costa, designer para eventos"><div><b>Benaias Costa</b><span>@benaiascreative · Design para eventos</span></div></div>
+<span class="tag">Atendimento online para todo o Brasil</span>
+<h1>Seu evento merece uma arte <span class="hl">inesquecível</span></h1>
+<p>Flyers, estampas e identidade visual para igrejas, congressos e eventos cristãos. Arte profissional, feita sob medida para a sua programação, com entrega online onde você estiver.</p>
+<div class="cta">
+<a class="btn" href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20um%20or%C3%A7amento%20de%20arte." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<a class="btn ghost" href="#portfolio">Ver portfólio</a>
+</div>
+<div class="stats">
+<div><b>+500</b><span>projetos aprovados</span></div>
+<div><b>100%</b><span>online, para todo o Brasil</span></div>
+</div>
+<div class="socials" aria-label="Redes e contato de Benaias Costa">
+<a href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20um%20or%C3%A7amento%20de%20arte." target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://www.instagram.com/benaiascreative" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.behance.net/benaiascosta" target="_blank" rel="noopener">Behance</a>
+<a href="https://br.pinterest.com/benaiascreative/" target="_blank" rel="noopener">Pinterest</a>
+</div>
+</div>
+<div class="hero-art">
+<img src="assets/santa-ceia-01.jpg" alt="Flyer de Culto de Santa Ceia criado por Benaias Costa">
+<img src="assets/culto-familia.jpg" alt="Flyer de Culto da Família criado por Benaias Costa">
+<img src="assets/acao-de-gracas.jpg" alt="Flyer de Ação de Graças criado por Benaias Costa">
+<img src="assets/culto-mulheres.jpg" alt="Flyer de Culto de Mulheres criado por Benaias Costa">
+</div>
+</div></div>
+
+<div class="marquee"><div>Flyers para eventos ✦ Estampas de camiseta ✦ Identidade visual ✦ Congressos ✦ Cultos ✦ Santa Ceia ✦ Juventude ✦ Flyers para eventos ✦ Estampas de camiseta ✦ Identidade visual ✦ Congressos ✦ Cultos ✦ Santa Ceia ✦ Juventude ✦&nbsp;</div></div>
+
+<section id="servicos"><div class="wrap">
+<span class="sec-tag">Serviços</span>
+<h2>O que eu crio para o seu evento</h2>
+<p class="sub">Cada arte nasce pensando no tema, no público e no tamanho do seu evento. Você recebe o arquivo pronto para postar, imprimir e divulgar.</p>
+<div class="serv">
+<div class="scard"><div class="ico">🎨</div><h3>Flyers para eventos</h3><p>Artes de divulgação que param o dedo de quem está rolando o feed e enchem a sua programação.</p><ul><li>Cultos e Santa Ceia</li><li>Congressos e conferências</li><li>Aniversários e festividades</li></ul><a href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Quero%20um%20or%C3%A7amento%20de%20flyer%20para%20evento." target="_blank" rel="noopener">Pedir flyer →</a></div>
+<div class="scard"><div class="ico">👕</div><h3>Estampas de camiseta</h3><p>Estampas com tema, versículo e identidade do evento, prontas para a gráfica ou serigrafia.</p><ul><li>Camisetas de congresso</li><li>Grupos de jovens e departamentos</li><li>Frente e costas</li></ul><a href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Quero%20um%20or%C3%A7amento%20de%20estampa%20de%20camiseta." target="_blank" rel="noopener">Pedir estampa →</a></div>
+<div class="scard"><div class="ico">✦</div><h3>Identidade visual</h3><p>O visual completo do seu evento, com a mesma cara em todas as peças, do convite ao palco.</p><ul><li>Tema e conceito visual</li><li>Peças para redes sociais</li><li>Material de divulgação</li></ul><a href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Quero%20um%20or%C3%A7amento%20de%20identidade%20visual%20para%20evento." target="_blank" rel="noopener">Pedir identidade →</a></div>
+</div>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+<span class="sec-tag">Portfólio</span>
+<h2>Artes que já saíram daqui</h2>
+<p class="sub">Toque em qualquer arte para ver em tamanho grande. Use os filtros para navegar por categoria.</p>
+<div class="filters">
+<button class="on" data-f="todos">Todos</button>
+<button data-f="cultos">Cultos e eventos</button>
+<button data-f="santa-ceia">Santa Ceia</button>
+<button data-f="estampas">Estampas</button>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="more" id="mais-artes"><div class="wrap">
+<span class="sec-tag">Veja mais artes</span>
+<h2>Mais projetos para conhecer</h2>
+<p class="sub">Além da seleção desta página, acompanhe outros trabalhos, referências e novidades nos perfis oficiais.</p>
+<div class="more-grid">
+<div class="more-card"><div class="ico">📸</div><h3>Instagram</h3><p>Projetos recentes, bastidores do processo de criação e novidades do @benaiascreative.</p><a class="btn ghost small" href="https://www.instagram.com/benaiascreative" target="_blank" rel="noopener">Ver no Instagram</a></div>
+<div class="more-card"><div class="ico">🎨</div><h3>Behance</h3><p>Portfólio de Benaias Costa com projetos apresentados em formato de vitrine criativa.</p><a class="btn ghost small" href="https://www.behance.net/benaiascosta" target="_blank" rel="noopener">Ver no Behance</a></div>
+<div class="more-card"><div class="ico">📌</div><h3>Pinterest</h3><p>Artes e referências reunidas em pastas para você explorar com calma.</p><a class="btn ghost small" href="https://br.pinterest.com/benaiascreative/" target="_blank" rel="noopener">Ver no Pinterest</a></div>
+</div>
+</div></section>
+
+<section id="processo"><div class="wrap">
+<span class="sec-tag">Como funciona</span>
+<h2>Do pedido à arte pronta</h2>
+<p class="sub">Tudo online, pelo WhatsApp, sem você precisar sair de casa.</p>
+<div class="steps">
+<div class="step"><b>01</b><h3>Você chama</h3><p>Conta o tema do evento, a data e o que precisa: flyer, estampa ou identidade completa.</p></div>
+<div class="step"><b>02</b><h3>Orçamento fechado</h3><p>Você recebe o valor e o prazo antes de começar, sem surpresa no meio do caminho.</p></div>
+<div class="step"><b>03</b><h3>Criação e ajustes</h3><p>A arte é criada e você acompanha, pede ajustes e aprova cada detalhe.</p></div>
+<div class="step"><b>04</b><h3>Entrega pronta</h3><p>Arquivo final em alta qualidade, pronto para postar, imprimir e divulgar o evento.</p></div>
+</div>
+</div></section>
+
+<section id="sobre"><div class="wrap about-grid">
+<figure class="about-photo"><img src="assets/benaias-costa.jpg" alt="Benaias Costa, designer gráfico especializado em design para eventos"><figcaption>Benaias Costa · @benaiascreative</figcaption></figure>
+<div class="about-txt">
+<span class="sec-tag">Sobre</span>
+<h2>Design que valoriza o seu evento</h2>
+<p>Sou Benaias Costa, designer especializado em artes para igrejas, congressos e eventos cristãos. Crio flyers, estampas e identidade visual com atendimento online para todo o Brasil, do primeiro contato pelo WhatsApp até a entrega da arte pronta.</p>
+<p>Veja mais artes e acompanhe os projetos recentes no Instagram, no Behance e no Pinterest, ou chame direto no WhatsApp para pedir um orçamento.</p>
+<div class="socials" aria-label="Redes e contato de Benaias Costa">
+<a href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20um%20or%C3%A7amento%20de%20arte." target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://www.instagram.com/benaiascreative" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.behance.net/benaiascosta" target="_blank" rel="noopener">Behance</a>
+<a href="https://br.pinterest.com/benaiascreative/" target="_blank" rel="noopener">Pinterest</a>
+</div>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap">
+<span class="sec-tag">Vamos criar?</span>
+<h2>Seu próximo evento<br>começa com uma boa arte</h2>
+<p class="sub" style="margin:0 auto 30px">Chame no WhatsApp, conte a ideia e receba o orçamento. Atendimento online para todo o Brasil.</p>
+<a class="btn" href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20um%20or%C3%A7amento%20de%20arte." target="_blank" rel="noopener">Pedir orçamento agora</a>
+</div></section>
+
+<footer><div class="wrap foot">
+<div><strong>Benaias Costa</strong> · Design para eventos<br>Flyers, estampas e identidade visual, online para todo o Brasil.</div>
+<div>WhatsApp: (88) 99922-8666<br><a href="https://www.instagram.com/benaiascreative" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.behance.net/benaiascosta" target="_blank" rel="noopener">Behance</a> · <a href="https://br.pinterest.com/benaiascreative/" target="_blank" rel="noopener">Pinterest</a></div>
+</div></footer>
+
+<a class="float" href="https://wa.me/5588999228666?text=Ol%C3%A1%2C%20Benaias!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20um%20or%C3%A7amento%20de%20arte." target="_blank" rel="noopener">WhatsApp</a>
+
+<div class="light" id="light" role="dialog" aria-label="Galeria de artes">
+<button id="close" aria-label="Fechar">✕</button>
+<button class="lbtn" id="prev" aria-label="Anterior">‹</button>
+<img id="limg" src="" alt="">
+<div class="cap"><span id="lcat"></span><div id="ltitle"></div></div>
+<button class="lbtn" id="next" aria-label="Próxima">›</button>
+</div>
+
+<script>
+const works=[
+{img:'assets/culto-familia.jpg',t:'Culto da Família',c:'cultos',cl:'Cultos e eventos'},
+{img:'assets/santa-ceia-01.jpg',t:'Culto de Santa Ceia',c:'santa-ceia',cl:'Santa Ceia'},
+{img:'assets/camiseta-metanoia.jpg',t:'Camiseta Sedentos pela Tua Presença',c:'estampas',cl:'Estampas',wide:true},
+{img:'assets/acao-de-gracas.jpg',t:'Ação de Graças',c:'cultos',cl:'Cultos e eventos'},
+{img:'assets/culto-missoes.jpg',t:'Culto de Missões',c:'cultos',cl:'Cultos e eventos'},
+{img:'assets/santa-ceia-03.jpg',t:'Santa Ceia',c:'santa-ceia',cl:'Santa Ceia'},
+{img:'assets/culto-ensino.jpg',t:'Culto de Ensino',c:'cultos',cl:'Cultos e eventos'},
+{img:'assets/camiseta-santificai-vos.jpg',t:'Camiseta Santificai-vos',c:'estampas',cl:'Estampas',wide:true},
+{img:'assets/culto-mulheres.jpg',t:'Culto de Mulheres',c:'cultos',cl:'Cultos e eventos'},
+{img:'assets/aniversario-49-anos.jpg',t:'Aniversário de 49 anos',c:'cultos',cl:'Cultos e eventos'},
+{img:'assets/santa-ceia-04.jpg',t:'Santa Ceia',c:'santa-ceia',cl:'Santa Ceia'},
+{img:'assets/camiseta-nao-vos-conformeis.jpg',t:'Camiseta Não Vos Conformeis',c:'estampas',cl:'Estampas',wide:true}
+];
+const grid=document.getElementById('grid');
+works.forEach((w,i)=>{
+  const f=document.createElement('figure');
+  f.className='work'+(w.wide?' wide':'');f.dataset.c=w.c;
+  f.innerHTML='<img loading="lazy" src="'+w.img+'" alt="'+w.t+'"><figcaption><span>'+w.cl+'</span>'+w.t+'</figcaption>';
+  f.onclick=()=>open(i);grid.appendChild(f);
+});
+let cur=0,visible=works.map((_,i)=>i);
+const light=document.getElementById('light');
+function show(){const w=works[cur];document.getElementById('limg').src=w.img;document.getElementById('limg').alt=w.t;document.getElementById('ltitle').textContent=w.t;document.getElementById('lcat').textContent=w.cl}
+function open(i){cur=i;show();light.classList.add('open');document.body.style.overflow='hidden'}
+function close(){light.classList.remove('open');document.body.style.overflow=''}
+function move(d){const p=visible.indexOf(cur);cur=visible[(p+d+visible.length)%visible.length];show()}
+document.getElementById('close').onclick=close;
+document.getElementById('prev').onclick=e=>{e.stopPropagation();move(-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();move(1)};
+light.onclick=e=>{if(e.target===light)close()};
+document.addEventListener('keydown',e=>{if(!light.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.f;visible=[];
+  document.querySelectorAll('.work').forEach((el,i)=>{const ok=f==='todos'||el.dataset.c===f;el.classList.toggle('hide',!ok);if(ok)visible.push(i)});
+});
+</script>
+</body>
+</html>
